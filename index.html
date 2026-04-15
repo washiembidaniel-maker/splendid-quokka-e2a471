@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nairobi Ink Studio</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #ebebeb;
+    --dark: #111827;
+    --accent: #ff4d6d;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+}
+
+/* HEADER */
+header {
+    background: white;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* LOGO */
+.logo {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--dark);
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+/* NAV */
+nav a {
+    margin-left: 25px;
+    text-decoration: none;
+    color: var(--dark);
+}
+
+/* HERO */
+.hero {
+    height: 85vh;
+    background: linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+    url('https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=1600&q=100');
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-family: 'Montserrat';
+}
+
+/* SECTION */
+.section {
+    padding: 70px 60px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* PRODUCTS */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 15px;
+}
+
+button {
+    background: var(--accent);
+    border: none;
+    padding: 10px;
+    color: white;
+    width: 100%;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* FORM */
+form {
+    display: grid;
+    gap: 15px;
+}
+
+input, select {
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* FOOTER */
+footer {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* WHATSAPP */
+.whatsapp {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    padding: 15px;
+    border-radius: 50%;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Nairobi<span>Ink</span></div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#order">Order</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>Print Your Identity</h1>
+        <p>Custom T-Shirt Printing | Nairobi</p>
+    </div>
+</section>
+
+<section class="section" id="shop">
+    <h2>Products</h2>
+    <div class="products">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1585386959984-a4155223163f?auto=format&fit=crop&w=800&q=100">
+            <div class="card-content">
+                <h3>Classic Tee</h3>
+                <p>KES 1200</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1600180758890-6b94519a8ba6?auto=format&fit=crop&w=800&q=100">
+            <div class="card-content">
+                <h3>Hoodie</h3>
+                <p>KES 2500</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="section" id="order">
+    <h2>Place Order</h2>
+
+    <form onsubmit="payWithMpesa(event)">
+        <input type="text" placeholder="Full Name" required>
+        <input type="tel" placeholder="Phone Number (07...)" required>
+        
+        <select required>
+            <option value="">Select Product</option>
+            <option>Classic Tee</option>
+            <option>Hoodie</option>
+        </select>
+
+        <select required>
+            <option value="">Size</option>
+            <option>S</option>
+            <option>M</option>
+            <option>L</option>
+            <option>XL</option>
+        </select>
+
+        <input type="text" placeholder="Delivery Location" required>
+
+        <button type="submit">Pay with M-Pesa</button>
+    </form>
+</section>
+
+<footer>
+    <p>📍 Nairobi | 📞 0758797813</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/254758797813">💬</a>
+
+<script>
+function payWithMpesa(e){
+    e.preventDefault();
+
+    alert("M-Pesa STK Push would be triggered here.\n\nTo activate:\n1. Get Safaricom Daraja API\n2. Connect backend (Node/PHP)\n3. Replace this function");
+
+    // Example backend call (future)
+    /*
+    fetch('/mpesa', {
+        method: 'POST',
+        body: JSON.stringify({...})
+    })
+    */
+}
+</script>
+
+</body>
+</html>
